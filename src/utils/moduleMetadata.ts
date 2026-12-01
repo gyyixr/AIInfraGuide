@@ -124,6 +124,7 @@ export const MODULE_METADATA: Partial<Record<CategorySlug, ModuleMeta>> = {
       '第 10—11 章将专家路由、rank 编排、性能建模与可靠恢复串起来；数学模拟和多卡实测分别说明',
       '第 12—14 章跟踪数据索引、训练调用链、优化器所有权与 checkpoint 提交',
       '第 15—17 章用预算、源码追问和框架对照设计可验证的训练方案',
+      '第 18 章沿学生轨迹学习知识蒸馏、OPD 与多教师路由，用两进程实验验证梯度',
     ],
     prerequisites: '前置知识模块（尤其是第6章 集合通信基础）',
   },

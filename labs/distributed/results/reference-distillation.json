@@ -1,0 +1,27 @@
+{
+  "scope": "two CPU/Gloo DDP learners, four-token bigram student, hard-routed fixed teacher tables",
+  "torch": "2.13.0+cu132",
+  "seed_base": 8000,
+  "steps": [
+    {
+      "version": 0,
+      "valid_tokens": [
+        2,
+        5
+      ],
+      "gradient_max_error": 2.0816681711721685e-17,
+      "update_max_error": 0.0,
+      "local_mean_negative_control": 0.08846844652037227
+    },
+    {
+      "version": 1,
+      "valid_tokens": [
+        0,
+        4
+      ],
+      "gradient_max_error": 5.551115123125783e-17,
+      "update_max_error": 0.0,
+      "local_mean_negative_control": 0.21039174291228485
+    }
+  ]
+}

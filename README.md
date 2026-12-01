@@ -235,6 +235,7 @@ npm run lab:ddp
 | [第15章：超大规模训练设计与成本](docs/guides/模块三-分布式训练/第15章-超大规模训练设计与成本.md) | 参数/FLOPs、五类配置、训练课程、optimizer、scaling laws与μP |
 | [第16章：训练源码题库与项目](docs/guides/模块三-分布式训练/第16章-训练源码题库与项目实战.md) | 40道完整问答、8个项目合同、12周路线 |
 | [第17章：训练框架与异构生态](docs/guides/模块三-分布式训练/第17章-训练框架与异构加速生态.md) | TorchTitan、MaxText、开放框架与AMD/TPU/Trainium迁移合约 |
+| [第18章：分布式知识蒸馏、OPD 与 MOPD](docs/guides/模块三-分布式训练/第18章-分布式知识蒸馏与多教师训练.md) | 软目标与词表分片、学生轨迹、多教师路由，以及两进程 Gloo 梯度验收 |
 | [HSDP与多实例DistOpt](docs/guides/模块三-分布式训练/5.3-HSDP与多实例分布式优化器.md) | inner/outer状态、两级归约与d=D/I |
 | [FP8/FP4缩放](docs/guides/模块三-分布式训练/8.3-FP8与FP4训练的缩放数值与验收.md) | amax、块缩放、转置、BF16 shadow与验收 |
 | [长上下文](docs/guides/模块三-分布式训练/第9章-长序列训练与上下文并行.md) | RoPE课程、混合长度、有效评测、AutoSP与HexiSeq |

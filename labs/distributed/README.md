@@ -27,3 +27,13 @@ python -m torch.distributed.run --standalone --nproc-per-node=2 \
 参考环境 Python 3.12.13 / PyTorch 2.13.0+cu132，但本实验所有 tensor 在 CPU 上。参考输出在 `results/reference-ddp.json`：正确梯度最大误差约 1.11e-16；错误的局部均值平均偏差约 0.06208。设备、数据和容差仅对应本教学任务。
 
 站点对应第 2.2、3.2、4.3、6.2、9.2 及 11.2 节。没有执行 NCCL、多 GPU FSDP/TP/PP/CP/EP，不能用这里的结果推断其性能或完整模型质量。
+
+## 分布式蒸馏
+
+[第 18.4 节](../../docs/guides/模块三-分布式训练/18.4-蒸馏流水线与两进程验收.md)配套的四 token 学生从当前快照采样，按数据域向冻结教师取分。两个 CPU/Gloo 进程把 sampled-token 梯度与串行解析参考逐参数对齐，涵盖有效数为 2/5 和 0/4 的两步更新。
+
+```bash
+python -m torch.distributed.run --standalone --nproc-per-node=2 labs/distributed/distillation_lab.py --output labs/distributed/results/latest-distillation.json
+```
+
+[参考输出](results/reference-distillation.json)包含正确归约的误差及先取 rank 内均值产生偏差的负对照。
