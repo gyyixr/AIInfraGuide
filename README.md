@@ -121,6 +121,7 @@ AIInfraGuide 是一个**开源、系统、面向实践**的 AI Infra 知识库�
 | 第 6 章 Attention 算子 | FlashAttention V1/V2/V3、Decode 阶段加速、PagedAttention CUDA 实现 |
 | 第 7 章 AI 编译器 | Triton、torch.compile、TVM/XLA 概述 |
 | 第 8 章 性能分析工具链 | Nsight Systems/Compute、PyTorch Profiler |
+| [第 9 章 GPU 编程语言与经典算子实战](docs/guides/模块二-CUDA编程与算子优化/第9章-GPU编程语言与经典算子实战.md) | Triton、CuTe DSL、cuTile、TileLang 的 GPU 实现与融合 Attention 面试实战 |
 
 **已更新文章：**
 
@@ -149,6 +150,9 @@ AIInfraGuide 是一个**开源、系统、面向实践**的 AI Infra 知识库�
 | 6.2 | [FlashAttention V2 详解](<docs/guides/模块二-CUDA编程与算子优化/6.2-FlashAttention V2详解.md>) | 调换内外循环、减少非矩阵乘运算、Warp 级工作分配、Causal Mask 优化 |
 | 第 7 章 | [AI 编译器](<docs/guides/模块二-CUDA编程与算子优化/第7章-AI编译器.md>) | Triton、torch.compile、TVM/XLA 概述 |
 | 7.1 | [Triton 编程模型](<docs/guides/模块二-CUDA编程与算子优化/7.1-Triton编程框架.md>) | Triton 编程模型与基础语法，以 Softmax 为例与 PyTorch 实现对比性能 |
+| 第 9 章 | [GPU 编程语言与经典算子实战](docs/guides/模块二-CUDA编程与算子优化/第9章-GPU编程语言与经典算子实战.md) | 四种 DSL 的入门路线、经典算子与本地运行方法 |
+| 9.1—9.4 | [Triton](docs/guides/模块二-CUDA编程与算子优化/9.1-Triton从程序块到经典算子.md) · [CuTe DSL](docs/guides/模块二-CUDA编程与算子优化/9.2-CuTe-DSL从布局到经典算子.md) · [cuTile](docs/guides/模块二-CUDA编程与算子优化/9.3-cuTile从Tile到经典算子.md) · [TileLang](docs/guides/模块二-CUDA编程与算子优化/9.4-TileLang从并行循环到分块GEMM.md) | 分别实现向量加、行 Softmax 和分块 GEMM |
+| 9.5 | [融合 Attention 与 GPU 算子面试](docs/guides/模块二-CUDA编程与算子优化/9.5-融合Attention与GPU算子面试.md) | 可运行的单头前向、18 道追问与 45 分钟模拟面试 |
 
 
 <br>

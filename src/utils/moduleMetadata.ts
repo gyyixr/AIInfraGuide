@@ -94,6 +94,7 @@ export const MODULE_METADATA: Partial<Record<CategorySlug, ModuleMeta>> = {
       '建议先完成前置知识模块中的 GPU 硬件概论',
       '每个算子实现章节都有配套代码，建议动手实践',
       '性能分析工具链是贯穿整个模块的重要工具，建议尽早熟悉',
+      '第 9 章可选 Triton、CuTe DSL、cuTile 或 TileLang，实写相同算子后用融合 Attention 和面试题验收',
     ],
     prerequisites: '前置知识模块（尤其是第5章 GPU 硬件概论）',
     resources: [
