@@ -31,12 +31,16 @@ class Page(HTMLParser):
         self.ids = set()
         self.links = []
         self.math_errors = 0
+        self.redirect_to = None
         self.feed(text)
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         if "id" in attrs:
             self.ids.add(attrs["id"])
+        if tag == "meta" and attrs.get("http-equiv", "").lower() == "refresh":
+            match = re.fullmatch(r"0;\s*url=(.+)", attrs.get("content", ""), re.I)
+            self.redirect_to = match[1] if match else ""
         if tag == "a" and "href" in attrs:
             self.links.append(attrs["href"])
         if "katex-error" in attrs.get("class", "").split():
@@ -86,8 +90,18 @@ def main():
     for chapter in children:
         if chapter not in chapters:
             errors.append(f"chapter {chapter}: no chapter introduction")
-    if len(pages) != len(docs) + 1:
-        errors.append(f"built {module} pages ({len(pages)}) do not match source docs + landing ({len(docs)+1})")
+    redirects = 0
+    for path in pages:
+        page = read(path)
+        if page.redirect_to is None:
+            continue
+        redirects += 1
+        # The existing link/fragment audit below checks that the fallback
+        # link (which must match the refresh target) resolves in this build.
+        if (not page.redirect_to.startswith(BASE + "/") or page.redirect_to not in page.links):
+            errors.append(f"{path.relative_to(DIST)}: invalid local redirect target: {page.redirect_to}")
+    if len(pages) - redirects != len(docs) + 1:
+        errors.append(f"built {module} content pages ({len(pages) - redirects}) do not match source docs + landing ({len(docs)+1})")
 
     for path in pages:
         page = read(path)
@@ -121,7 +135,7 @@ def main():
     result = {"module": module, "source_documents": len(docs), "chapters": len(chapters),
               "detailed_articles": sum(map(len, children.values())),
               "ungrouped_documents": ungrouped,
-              "built_pages": len(pages), "local_links_checked": checked_links,
+              "built_pages": len(pages), "redirect_pages": redirects, "local_links_checked": checked_links,
               "errors": errors}
     print(json.dumps(result, ensure_ascii=False, indent=2))
     if errors:

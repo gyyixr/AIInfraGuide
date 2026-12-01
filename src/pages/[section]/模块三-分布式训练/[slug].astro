@@ -1,0 +1,44 @@
+---
+export function getStaticPaths() {
+  const oldSlugs = [
+    '第18章-分布式知识蒸馏与多教师训练',
+    '181-从知识蒸馏到分布式软目标',
+    '182-on-policy蒸馏与学生轨迹',
+    '183-mopd多教师路由与目标聚合',
+    '184-蒸馏流水线与两进程验收',
+    '185-opd目标族与策略梯度推导',
+    '186-mopd从专长教师到统一学生',
+    '187-从开源代码走通opd训练',
+    '188-自蒸馏与结果反馈的训练设计',
+    '189-七种蒸馏配方的可复现实验',
+  ];
+  return oldSlugs.flatMap((slug) =>
+    ['distributed', 'guides'].map((section) => ({
+      params: { section, slug },
+      props: { newSlug: slug.replace('18', '12') },
+    }))
+  );
+}
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const target = `${base}/rl/模块五-llm-rl后训练/${Astro.props.newSlug}/`;
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>已迁入 LLM RL 后训练</title>
+    <link rel="canonical" href={target} />
+    <script is:inline>
+      const destination = new URL(document.querySelector('link[rel="canonical"]').href);
+      destination.search = location.search;
+      destination.hash = location.hash;
+      location.replace(destination.href);
+    </script>
+    <meta http-equiv="refresh" content={`0;url=${target}`} />
+  </head>
+  <body data-pagefind-ignore="all">
+    <a href={target}>在「LLM RL 后训练」中阅读本节</a>
+  </body>
+</html>

@@ -65,6 +65,7 @@ export const MODULE_METADATA: Partial<Record<CategorySlug, ModuleMeta>> = {
       '第 7—9 章重点跟踪张量、进程、通信和权重版本，区分算法目标与系统实现',
       '第 10 章提供无需 GPU 或下载模型的实验；框架源码核对与大规模训练验证分别标明',
       '第 11 章从长轨迹 mask、全局 loss 分母和策略版本进入 Agent RL 的稳定性问题',
+      '第 12 章沿学生轨迹学习知识蒸馏、OPD 与多教师路由，用两进程实验验证梯度',
     ],
     prerequisites: 'Transformer、自回归生成、概率与梯度、PyTorch；系统章节建议先学习分布式训练和推理优化',
     resources: [
@@ -124,7 +125,6 @@ export const MODULE_METADATA: Partial<Record<CategorySlug, ModuleMeta>> = {
       '第 10—11 章将专家路由、rank 编排、性能建模与可靠恢复串起来；数学模拟和多卡实测分别说明',
       '第 12—14 章跟踪数据索引、训练调用链、优化器所有权与 checkpoint 提交',
       '第 15—17 章用预算、源码追问和框架对照设计可验证的训练方案',
-      '第 18 章沿学生轨迹学习知识蒸馏、OPD 与多教师路由，用两进程实验验证梯度',
     ],
     prerequisites: '前置知识模块（尤其是第6章 集合通信基础）',
   },

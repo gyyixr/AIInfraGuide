@@ -30,7 +30,7 @@ python -m torch.distributed.run --standalone --nproc-per-node=2 \
 
 ## 分布式蒸馏
 
-[第 18.4 节](../../docs/guides/模块三-分布式训练/18.4-蒸馏流水线与两进程验收.md)配套的四 token 学生从当前快照采样，按数据域向冻结教师取分。两个 CPU/Gloo 进程把 sampled-token 梯度与串行解析参考逐参数对齐，涵盖有效数为 2/5 和 0/4 的两步更新。
+[后训练第 12.4 节](../../docs/guides/模块五-LLM-RL后训练/12.4-蒸馏流水线与两进程验收.md)配套的四 token 学生从当前快照采样，按数据域向冻结教师取分。两个 CPU/Gloo 进程把 sampled-token 梯度与串行解析参考逐参数对齐，涵盖有效数为 2/5 和 0/4 的两步更新。
 
 ```bash
 python -m torch.distributed.run --standalone --nproc-per-node=2 labs/distributed/distillation_lab.py --output labs/distributed/results/latest-distillation.json
@@ -40,7 +40,7 @@ python -m torch.distributed.run --standalone --nproc-per-node=2 labs/distributed
 
 ### 比较七种训练配方
 
-[第 18.9 节](../../docs/guides/模块三-分布式训练/18.9-七种蒸馏配方的可复现实验.md)训练单层因果 Transformer，在可枚举的双域任务上比较离线与学生前缀、稠密与采样散度、按域路由与同位置混合。
+[后训练第 12.9 节](../../docs/guides/模块五-LLM-RL后训练/12.9-七种蒸馏配方的可复现实验.md)训练单层因果 Transformer，在可枚举的双域任务上比较离线与学生前缀、稠密与采样散度、按域路由与同位置混合。
 
 ```bash
 python labs/distributed/distillation_recipes.py --steps 120 --seeds 7 17 27 --output labs/distributed/results/latest-distillation-recipes.json

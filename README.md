@@ -51,7 +51,7 @@ AIInfraGuide 是一个**开源、系统、面向实践**的 AI Infra 知识库�
 | **模块二：CUDA 编程与算子优化** | CUDA 编程入门、性能优化基础、Reduce/GEMM/Softmax/Attention 经典算子实现、AI 编译器、性能分析工具链 |
 | **模块三：分布式训练** | 并行基础、HSDP/DistOpt、FP8/FP4、长上下文、数据治理与索引、Megatron源码、可靠性、成本、项目及框架/异构生态 |
 | **模块四：推理优化** | LLM 推理基础、推理引擎核心技术、nano-vllm 源码解读、量化、Speculative Decoding、分布式推理、PD 解耦架构、性能分析与 Benchmark、生产部署、端侧推理 |
-| **模块五：LLM RL 后训练** | PPO/GAE、GRPO/DPO、奖励、多轮Agent、在线蒸馏、框架、权重同步、长轨迹mask、GSPO与环境队列、数值实验 |
+| **模块五：LLM RL 后训练** | PPO/GAE、GRPO/DPO、奖励、多轮Agent、在线蒸馏与多教师训练、框架、权重同步、长轨迹mask、GSPO与环境队列、数值实验 |
 | **模块六：性能工程与生产实践** | Roofline、统计测量、Nsys/NCU、编译与Graph、NCCL/RDMA、NUMA/IO、数值与发布门禁 |
 | **模块七：DeepSeek开放技术详解** | 模型架构、训练与RL、DeepInfer/DSpark、算子通信、3FS/smallpond、集群、视觉与Agent生态、本地复现实验 |
 | **面试宝典** | 收录 180+ 场面试真题，覆盖 60+ 家公司，按公司梯队分类 |
@@ -235,7 +235,6 @@ npm run lab:ddp
 | [第15章：超大规模训练设计与成本](docs/guides/模块三-分布式训练/第15章-超大规模训练设计与成本.md) | 参数/FLOPs、五类配置、训练课程、optimizer、scaling laws与μP |
 | [第16章：训练源码题库与项目](docs/guides/模块三-分布式训练/第16章-训练源码题库与项目实战.md) | 40道完整问答、8个项目合同、12周路线 |
 | [第17章：训练框架与异构生态](docs/guides/模块三-分布式训练/第17章-训练框架与异构加速生态.md) | TorchTitan、MaxText、开放框架与AMD/TPU/Trainium迁移合约 |
-| [第18章：分布式知识蒸馏、OPD 与 MOPD](docs/guides/模块三-分布式训练/第18章-分布式知识蒸馏与多教师训练.md) | 从 GKD、MiniLLM 到 MOPD、自蒸馏与结果校准，含固定源码走读、两进程 Gloo 验收和七种实训配方 |
 | [HSDP与多实例DistOpt](docs/guides/模块三-分布式训练/5.3-HSDP与多实例分布式优化器.md) | inner/outer状态、两级归约与d=D/I |
 | [FP8/FP4缩放](docs/guides/模块三-分布式训练/8.3-FP8与FP4训练的缩放数值与验收.md) | amax、块缩放、转置、BF16 shadow与验收 |
 | [长上下文](docs/guides/模块三-分布式训练/第9章-长序列训练与上下文并行.md) | RoPE课程、混合长度、有效评测、AutoSP与HexiSeq |
@@ -328,7 +327,7 @@ npm run lab:ddp
 
 ## 🧠 模块五：LLM RL 后训练
 
-沿用分布式训练模块的「章节导读 + 专题详解」结构，继续展开到长上下文与异步RL工程。每篇结合直觉、公式、数值或系统算例、工程排查、自测答案和一手资料。
+沿用分布式训练模块的「章节导读 + 专题详解」结构，共 12 章，涵盖长上下文、异步 RL 与多教师蒸馏。每篇结合直觉、公式、数值或系统算例、工程排查、自测答案和一手资料。
 
 本地站点入口：[LLM RL 后训练](http://localhost:4321/AIInfraGuide/rl/)。Markdown 源文档位于 [模块五目录](docs/guides/模块五-LLM-RL后训练/)。
 
@@ -345,6 +344,7 @@ npm run lab:ddp
 | 第 9 章 可靠训练与故障排查 | Checkpoint、恢复、可复现性、故障定位 |
 | 第 10 章 数值实验与学习验收 | 手算目标、CPU RL 闭环、梯度校验、精确恢复 |
 | [第11章：长上下文与异步RL工程](docs/guides/模块五-LLM-RL后训练/第11章-长上下文与异步RL工程.md) | 工具轨迹Mask、CP/DP loss、GSPO序列ratio、取消/超时/reward版本与环境吞吐 |
+| [第12章：分布式知识蒸馏、OPD 与 MOPD](docs/guides/模块五-LLM-RL后训练/第12章-分布式知识蒸馏与多教师训练.md) | 从 GKD、MiniLLM 到 MOPD、自蒸馏与结果校准，含固定源码走读、两进程 Gloo 验收和七种实训配方 |
 
 配套 [CPU 数值实验](labs/llm_rl/README.md) 无需下载模型或安装 GPU 依赖：
 

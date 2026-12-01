@@ -1,7 +1,7 @@
 """Train a small causal Transformer on a fully enumerable distillation task.
 
 All domains, prompts, and teacher rules are synthetic. CPU, PyTorch, no weights
-or data downloads. Run from the repository root; see distributed section 18.8.
+or data downloads. Run from the repository root; see LLM RL post-training section 12.9.
 """
 import argparse
 import json
