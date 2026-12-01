@@ -17,3 +17,5 @@ Transformer 是大模型时代的核心架构，也是 AI Infra 工程师必须�
 **完整前向过程**部分将逐步追踪从 Token Embedding 到输出 Logits 的完整数据流，标注每一步的输入输出维度，并手算参数量。
 
 最后从分布式与推理视角分析 **架构变种**：MHA → MQA → GQA → MLA 的演进动机，以及 FFN → GLU → MoE 的变化如何影响并行切分和推理优化。
+
+下一节可沿着同一个 Decoder Block 继续研究权重共享、梯度累加与逐轮 KV 缓存。[3.10 Loop Transformer 与深度循环](./transformer/3.10-Loop-Transformer与深度循环.md)

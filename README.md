@@ -99,6 +99,7 @@ AIInfraGuide 是一个**开源、系统、面向实践**的 AI Infra 知识库�
 | 3.7 | [Transformer Decoder Block 完整解析](<docs/guides/模块一-前置知识/transformer/3.7 Transformer Decoder Block完整解析.md>) | Decoder-only 选型、完整数据流、PyTorch 实现、参数量/FLOPs/显存手算 |
 | 3.8 | [从 Transformer 到 LLM 自回归生成深入理解](<docs/guides/模块一-前置知识/transformer/3.8 从Transformer到LLM自回归生成深入理解.md>) | 采样策略、Prefill 与 Decode 阶段、KV Cache 及其优化、推理性能指标 |
 | 3.9 | [Tokenization 与词嵌入](<docs/guides/模块一-前置知识/transformer/3.9 Tokenization与词嵌入.md>) | 分词算法、从独热编码到 Word Embedding、Transformer 输入层的构造 |
+| 3.10 | [Loop Transformer 与深度循环](docs/guides/模块一-前置知识/transformer/3.10-Loop-Transformer与深度循环.md) | 共享同一组 Transformer 权重，跟踪展开后的计算、梯度和 KV 缓存 |
 | 第 4 章 | [🔥 PyTorch 框架快速入门篇](<docs/guides/模块一-前置知识/pyroch/PyTorch框架入门.md>) | Tensor、autograd、nn.Module、完整训练循环、GPU 训练与性能分析入门 |
 | 第 5 章 | [🔥 GPU 基础知识：从硬件架构到 AI 计算](<docs/guides/模块一-前置知识/gpu/gpu-basics.md>) | CPU vs GPU、SM 架构、显存层级、Tensor Core |
 | 5.1 | [NVIDIA GPU 架构演进：从 Volta 到 Blackwell](<docs/guides/模块一-前置知识/gpu/nvidia-gpu-evolution.md>) | V100 → A100 → H100 → B200 架构演进 |
@@ -242,7 +243,7 @@ npm run lab:ddp
 
 ## 🚀 模块四：推理优化
 
-以 **vLLM** 为贯穿主线，覆盖 LLM 推理基础、推理引擎核心技术、nano-vllm 源码解读、量化、Speculative Decoding、分布式推理、PD 解耦架构、生产级服务特性、性能分析、生产部署运维，以及端到端选型实战。
+以 **vLLM** 为贯穿主线，覆盖 LLM 推理基础、推理引擎核心技术、nano-vllm 源码解读、量化、Speculative Decoding、分布式推理、PD 解耦架构、生产级服务特性、生产部署运维，以及端到端选型实战。
 
 | 章节 | 主要内容 |
 |------|----------|
@@ -251,9 +252,9 @@ npm run lab:ddp
 | 第 3 章 nano-vllm 源码解读 | 以约 1200 行极简引擎 nano-vllm 为主线，逐模块读懂连续批处理、PagedAttention、FlashAttention、张量并行与 CUDA Graph |
 | 第 4 章 量化 | 量化基础、SmoothQuant、GPTQ/AWQ、FP8、NVFP4/MXFP4、KV Cache 量化 |
 | 第 5 章 Speculative Decoding | Draft+Verify 原理、N-gram/Suffix、Medusa/EAGLE/MTP、vLLM 投机解码实战 |
-| 第 6 章 分布式推理与大模型部署 | 张量并行、流水线并行、数据/专家并行、Ray 多节点、vLLM 分布式部署 |
-| 第 7 章 PD 解耦架构 | 混合 Batching 干扰、DistServe/Splitwise、KV Cache 传输、Goodput 与 SLO 调度 |
-| 第 8 章 性能分析与 Benchmark | 推理指标体系、vllm bench/GenAI-Perf、Nsight、性能回归门禁 |
+| 第 6 章 分布式推理与大模型部署 | 张量并行、流水线并行、数据/专家并行、Ray 与多进程多节点部署、DCP、vLLM 分布式部署实战 |
+| 第 7 章 PD 解耦架构 | 混合 Batching 干扰、DistServe/Splitwise/TaiChi/Microserving、KV Cache 传输与 Connector、Goodput 与 SLO 感知调度、P/D 配比、vLLM Disaggregated Prefill 实战 |
+| 第 8 章 性能分析与 Benchmark | 延迟和吞吐指标、负载模型、Trace 归因与回归门禁 |
 | 第 9 章 生产部署与运维 | 容器化与 K8s 部署、可观测性、自动扩缩容、负载均衡、容量规划 |
 | 第 10 章 端侧推理 | 端侧软硬件栈、异构执行、运行时选型、量化、内存优化与 Benchmark |
 
@@ -262,7 +263,7 @@ npm run lab:ddp
 | 序号 | 文章 | 说明 |
 |:---:|------|------|
 | 第 1 章 | [LLM 推理基础](<docs/guides/模块四-推理优化/第1章-LLM推理基础/第1章-LLM推理基础.md>) | Prefill/Decode 两阶段、KV Cache、性能指标、Roofline 瓶颈分析、推理链路 |
-| 1.1 | [LLM 推理基础](<docs/guides/模块四-推理优化/第1章-LLM推理基础/1.1-LLM推理基础.md>) | Prefill/Decode 两阶段、KV Cache 显存账本、TTFT/TPOT 指标，用 Roofline 解释 Decode 为何 Memory Bound |
+| 1.1 | [LLM 推理基础](<docs/guides/模块四-推理优化/第1章-LLM推理基础/1.1-LLM推理基础.md>) | Prefill/Decode 两阶段、KV Cache 显存账本、TTFT/TPOT 指标，用 Roofline 判断 Decode 在给定负载下的瓶颈 |
 | 1.2 | [vLLM 快速入门](<docs/guides/模块四-推理优化/第1章-LLM推理基础/1.2-vLLM快速入门.md>) | 从安装到部署你的第一个 LLM 推理服务，离线批量推理与在线 OpenAI 兼容服务 |
 | 第 2 章 | [推理引擎核心技术](<docs/guides/模块四-推理优化/第2章-推理引擎核心技术/第2章-推理引擎核心技术.md>) | PagedAttention、Continuous Batching、Prefix Cache、Chunked Prefill、Attention 后端与图优化 |
 | 2.1 | [PagedAttention](<docs/guides/模块四-推理优化/第2章-推理引擎核心技术/2.1-PagedAttention.md>) | 借鉴虚拟内存分页思想，用 Block Table 消除 KV Cache 碎片化，支持前缀共享与 Copy-on-Write |
@@ -290,6 +291,26 @@ npm run lab:ddp
 | 5.3 | [Medusa、EAGLE 与 MTP](<docs/guides/模块四-推理优化/第5章-Speculative-Decoding/5.3-Medusa与EAGLE.md>) | 多头预测、Tree Attention、EAGLE-2/3、DeepSeek-V3 MTP、Block Verification |
 | 5.4 | [收益边界与限制](<docs/guides/模块四-推理优化/第5章-Speculative-Decoding/5.4-收益边界与限制.md>) | 提交长度与轮耗时账本、投机长度递减、Dynamic SD、并发、量化与流式延迟 |
 | 5.5 | [vLLM 投机解码实战](<docs/guides/模块四-推理优化/第5章-Speculative-Decoding/5.5-vLLM投机解码实战.md>) | 基于 v0.32.0 的基线/N-gram/Draft/EAGLE-3 对照、逐请求接受指标与 Benchmark |
+| 第 6 章 | [分布式推理与大模型部署](docs/guides/模块四-推理优化/第6章-分布式推理.md) | 张量并行、流水线并行、数据/专家并行、Ray 与多进程多节点部署、DCP、vLLM 分布式部署实战 |
+| 6.1 | [分布式推理的容量与并行设计](docs/guides/模块四-推理优化/6.1-分布式推理的容量与并行设计.md) | 从权重、KV 和进程组的真实资源记账，推导 TP、PP、DP、CP 的选择与边界 |
+| 6.2 | [MoE推理WideEP与负载均衡](docs/guides/模块四-推理优化/6.2-MoE推理WideEP与负载均衡.md) | 从 token 路由、All-to-All 和专家矩阵形状解释 MoE 容量、四层均衡与映射切换 |
+| 6.3 | [多节点部署与权重加载一致性](docs/guides/模块四-推理优化/6.3-多节点部署与权重加载一致性.md) | 以 artifact、rank group 和 readiness 为边界，建立可核验的多节点加载、发布和恢复协议 |
+| 6.4 | [推理并行策略总览](docs/guides/模块四-推理优化/第6章-分布式推理/6.1-推理并行策略总览.md) | 显存账本、TP/PP/DP/EP 的存储与通信对比、并行度选择顺序与估算脚本 |
+| 6.5 | [张量并行推理](docs/guides/模块四-推理优化/第6章-分布式推理/6.2-张量并行推理.md) | 列切与行切、每层两次 AllReduce 的延迟模型、GQA 的 KV 头复制、NVLink 依赖与 Custom AllReduce |
+| 6.6 | [流水线并行推理](docs/guides/模块四-推理优化/第6章-分布式推理/6.3-流水线并行推理.md) | 段间通信量、Decode 的多 Batch 队列、层划分不均、单请求延迟与 TP×PP 组合 |
+| 6.7 | [数据并行与专家并行](docs/guides/模块四-推理优化/第6章-分布式推理/6.4-数据并行与专家并行.md) | Dense DP、MoE 的 Dispatch/Combine、注意力 DP + 专家 EP、EPLB、DeepEP 与 DeepSeek-V3 部署 |
+| 6.8 | [多节点部署](docs/guides/模块四-推理优化/第6章-分布式推理/6.5-多节点部署.md) | Ray 集群与 Placement Group、多进程 --nnodes、多节点 DP + EP、InfiniBand/GPUDirect RDMA 与排错 |
+| 6.9 | [vLLM 分布式部署实战](docs/guides/模块四-推理优化/第6章-分布式推理/6.6-vLLM分布式部署实战.md) | 基于 v0.32.0 的 TP8/TP4×PP2/TP4×DP2 显存估算、日志核对与 Benchmark，以及 DCP |
+| 第 7 章 | [Prefill/Decode 解耦架构](docs/guides/模块四-推理优化/第7章-PD解耦架构.md) | 混合 Batching 干扰、DistServe/Splitwise/TaiChi/Microserving、KV Cache 传输与 Connector、Goodput 与 SLO 感知调度、P/D 配比、vLLM Disaggregated Prefill 实战 |
+| 7.1 | [PD解耦的成本模型与调度](docs/guides/模块四-推理优化/7.1-PD解耦的成本模型与调度.md) | 用排队、KV 字节和服务需求推导 P:D 配比，识别 aggregated、chunked prefill 与解耦各自的胜出区域 |
+| 7.2 | [KVConnector与HiCache分层缓存](docs/guides/模块四-推理优化/7.2-KVConnector与HiCache分层缓存.md) | 区分 allocator、prefix index、分层驻留、P/D handoff 与路由提示，逐步理解异步 KV 接口 |
+| 7.3 | [KV传输取消重试与生命周期](docs/guides/模块四-推理优化/7.3-KV传输取消重试与生命周期.md) | 用页面状态机、generation、drain ack 和幂等清理解释异步 KV 传输中的 UAF 风险 |
+| 7.4 | [混合 Batching 的问题](docs/guides/模块四-推理优化/第7章-PD解耦架构/7.1-混合Batching的问题.md) | 算术强度与屋脊点、DistServe 的干扰测量、成本模型、尾延迟、Chunked Prefill 的局限与资源耦合 |
+| 7.5 | [解耦架构设计](docs/guides/模块四-推理优化/第7章-PD解耦架构/7.2-解耦架构设计.md) | DistServe 的 M/D/1 分析与放置算法、Splitwise 的机器池、TaiChi 的延迟转移、Microserving 的三个 API |
+| 7.6 | [KV Cache 传输与 Connector](docs/guides/模块四-推理优化/第7章-PD解耦架构/7.3-KV-Cache传输与Connector.md) | KV 数据量与带宽、逐层与串行、推送与拉取、vLLM KV Connector 接口、NixlConnector 与其他 Connector |
+| 7.7 | [Goodput 与 SLO 感知调度](docs/guides/模块四-推理优化/第7章-PD解耦架构/7.4-Goodput与SLO感知调度.md) | 每卡 Goodput 定义、`vllm bench --goodput`、SLO 的设定、SLO 感知调度、Goodput 的测量流程 |
+| 7.8 | [解耦架构的挑战与配比](docs/guides/模块四-推理优化/第7章-PD解耦架构/7.5-解耦架构的挑战与配比.md) | 新增的系统问题、xPyD 配比公式、从单实例容量估算配比、动态调整与适用场景 |
+| 7.9 | [vLLM Disaggregated Prefill 实战](docs/guides/模块四-推理优化/第7章-PD解耦架构/7.6-vLLM-Disaggregated-Prefill实战.md) | 基于 v0.32.0 与 NixlConnector 的 1P1D 部署、传输路径检查、双客户端干扰实验、Goodput 对比与配比推导 |
 | 第 10 章 | [端侧推理](<docs/guides/模块四-推理优化/第10章-端侧推理/第10章-端侧推理.md>) | 端侧软硬件栈、异构执行、运行时选型、量化、内存优化与 Benchmark |
 | 10.1 | [端侧推理基础：从模型导出到异构硬件执行](<docs/guides/模块四-推理优化/第10章-端侧推理/10.1-端侧推理基础.md>) | 端侧约束、软硬件栈、运行时选型、量化与内存优化、Benchmark，以及 ExecuTorch/XNNPACK 最小实例 |
 
