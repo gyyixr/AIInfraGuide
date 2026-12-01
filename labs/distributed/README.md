@@ -37,3 +37,13 @@ python -m torch.distributed.run --standalone --nproc-per-node=2 labs/distributed
 ```
 
 [参考输出](results/reference-distillation.json)包含正确归约的误差及先取 rank 内均值产生偏差的负对照。
+
+### 比较七种训练配方
+
+[第 18.9 节](../../docs/guides/模块三-分布式训练/18.9-七种蒸馏配方的可复现实验.md)训练单层因果 Transformer，在可枚举的双域任务上比较离线与学生前缀、稠密与采样散度、按域路由与同位置混合。
+
+```bash
+python labs/distributed/distillation_recipes.py --steps 120 --seeds 7 17 27 --output labs/distributed/results/latest-distillation-recipes.json
+```
+
+[三种子参考输出](results/reference-distillation-recipes.json)保留独立运行的数据与中间检查点。
